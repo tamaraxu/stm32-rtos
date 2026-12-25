@@ -29,4 +29,9 @@
 #define USART2_BRR (*(volatile uint32_t *)(USART2_BASE + 0x08))
 #define USART2_CR1 (*(volatile uint32_t *)(USART2_BASE + 0x0C))
 
+// SysTick
+#define SYST_CSR (*(volatile uint32_t *)0xE000E010u)
+#define SYST_RVR (*(volatile uint32_t *)0xE000E014u)
+#define SYST_CVR (*(volatile uint32_t *)0xE000E018u)
+
 #endif

@@ -2,12 +2,14 @@
 #include "stm32f446.h"
 #include "clock.h"
 #include "uart.h"
+#include "systick.h"
 
 int main(void) {
 
     // initialize clocks
     clock_init();
     uart_init();
+    systick_init();
 
     // turns on clock for GPIOA
     RCC_AHB1ENR |= 1u;
@@ -20,6 +22,7 @@ int main(void) {
         GPIOA_ODR ^= (0x1u << 5);
         uart_putc('t');
         // delay
-        for (volatile uint32_t i = 0; i < 500000; i++) {}
+        // for (volatile uint32_t i = 0; i < 500000; i++) {}
+        delay_ms(500);
     }
 }
