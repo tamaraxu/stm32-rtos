@@ -2,6 +2,7 @@
 #include "stm32f446.h"
 
 tcb_t *current;     // the task that is running now
+static tcb_t *tail;  // most recently added task
 
 void task_exit(void) {
     while (1) {}
@@ -26,9 +27,19 @@ void task_create(tcb_t *t, uint32_t *stack, uint32_t words, void (*fn)(void)) {
     }
 
     t->sp = sp;                     // saves stack position to tcb
+
+    if (tail == 0) {
+        t->next = t;    // t is the only task, points to itself
+    }
+    else {
+        t->next = tail->next;   // new task points to the first one
+        tail->next = t;         // old previous task points to the new one
+    }
+    tail = t;
 }
 
 void kernel_start(tcb_t *first) {
+    SCB_SHPR3 |= (0xFFu << 16);     // give PendSV the lowest priority
     current = first;
     __asm volatile ("svc #0" ::: "memory");   // triggers SVC_Handler
     for (;;) {}                               // never reached

@@ -11,6 +11,7 @@ void systick_init(void) {
 
 void SysTick_Handler(void) {
     ticks++;
+    SCB_ICSR = (1u << 28);   // request PendSV
 }
 
 void delay_ms(uint32_t ms) {

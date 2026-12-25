@@ -35,6 +35,7 @@
 #define SYST_CVR (*(volatile uint32_t *)0xE000E018u)
 
 // System Control Block
-#define SCB_ICSR (*(volatile uint32_t *)0xE000ED04u)
+#define SCB_ICSR (*(volatile uint32_t *)0xE000ED04u)    // trigger PendSV
+#define SCB_SHPR3 (*(volatile uint32_t *)0xE000ED20u)   // priority register
 
 #endif
