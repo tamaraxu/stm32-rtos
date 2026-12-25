@@ -4,9 +4,9 @@
 static volatile uint32_t ticks = 0;
 
 void systick_init(void) {
-    SYST_RVR = 180000 - 1;
-    SYST_CVR = 0x0u;
-    SYST_CSR |= 0x7u;
+    SYST_RVR = 180000 - 1;  // reset reload value register
+    SYST_CVR = 0x0u;        // clear current value (since value is unknown after reset)
+    SYST_CSR |= 0x7u;       // current value register, counts down from RVR
 }
 
 void SysTick_Handler(void) {
@@ -14,6 +14,7 @@ void SysTick_Handler(void) {
 }
 
 void delay_ms(uint32_t ms) {
+    // waits until gap between start  and current tick > delay
     uint32_t start = ticks;
     while ((ticks - start) < ms) {}
 }

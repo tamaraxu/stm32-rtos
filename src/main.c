@@ -3,6 +3,18 @@
 #include "clock.h"
 #include "uart.h"
 #include "systick.h"
+#include "kernel.h"
+
+#define STACK_SIZE 256
+
+uint32_t stack1[STACK_SIZE]  __attribute__((aligned(8)));
+uint32_t stack2[STACK_SIZE]  __attribute__((aligned(8)));
+
+tcb_t task1;
+tcb_t task2;
+
+void task_a(void) { for (;;) { uart_putc('a'); delay_ms(500); } }
+void task_b(void) { for (;;) { uart_putc('b'); delay_ms(500); } }
 
 int main(void) {
 
@@ -16,12 +28,14 @@ int main(void) {
     // makes PA5 an output
     GPIOA_MODER = (((GPIOA_MODER) & ~(0x3u << 10)) | (0x1u << 10));
 
+    task_create(&task1, stack1, STACK_SIZE, task_a);
+    task_create(&task2, stack2, STACK_SIZE, &task_b);
+
     // runs forever
     for (;;) {
         // toggles LED2
         GPIOA_ODR ^= (0x1u << 5);
-        uart_putc('t');
-        // delay
+        // uart_putc('t');
         // for (volatile uint32_t i = 0; i < 500000; i++) {}
         delay_ms(500);
     }
