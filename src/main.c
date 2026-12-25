@@ -13,8 +13,8 @@ uint32_t stack2[STACK_SIZE]  __attribute__((aligned(8)));
 tcb_t task1;
 tcb_t task2;
 
-void task_a(void) { for (;;) { uart_putc('a'); delay_ms(500); } }
-void task_b(void) { for (;;) { uart_putc('b'); delay_ms(500); } }
+void task_a(void) { for (;;) { uart_putc('a'); delay_ms(500); yield(); } }
+void task_b(void) { for (;;) { uart_putc('b'); delay_ms(500); yield(); } }
 
 int main(void) {
 
@@ -30,6 +30,11 @@ int main(void) {
 
     task_create(&task1, stack1, STACK_SIZE, task_a);
     task_create(&task2, stack2, STACK_SIZE, &task_b);
+
+    task1.next = &task2;
+    task2.next = &task1;
+
+    kernel_start(&task1);
 
     // runs forever
     for (;;) {

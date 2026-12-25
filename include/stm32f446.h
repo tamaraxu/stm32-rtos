@@ -34,4 +34,7 @@
 #define SYST_RVR (*(volatile uint32_t *)0xE000E014u)
 #define SYST_CVR (*(volatile uint32_t *)0xE000E018u)
 
+// System Control Block
+#define SCB_ICSR (*(volatile uint32_t *)0xE000ED04u)
+
 #endif
